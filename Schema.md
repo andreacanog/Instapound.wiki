@@ -1,13 +1,13 @@
 ## `users`
 
 | column name       | data type | details                   |
-|-----------------------------------------------------------|
+|-------------------|-----------|---------------------------|
 | `id`              | bigint    | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
 | `email`           | string    | not null, indexed, unique |
 | `profile picture` |           |                           |
 | `bio`             | string    |                           |
-| `followers`       | string    | not null                  |
+| `follower_id`     | string    | not null                  |
 | `following`       | string    | not null                  |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
@@ -19,9 +19,10 @@
 + index on session_token, unique: true
 + has_many followers
 + has_many likes
-+ has_many pictures 
++ has_many pictures
++ follower_id belongs_to users
 
-## `pictures`
+## `post`
 
 column name | data type | details
 -- | -- | --
@@ -37,6 +38,34 @@ updated_at | datetime | not null
 + belongs_to user 
 + has_many likes
 + has_many comments
+
+
+
+## `likes`
+
+column name | data type | details
+-- | -- | --
+id | bigint | not null, primary key
+post_id |  | not null
+user_id | bigint | not null, indexed, foreign key
+created_at | datetime | not null
+updated_at | datetime | not null
+
++ user_id references users
++ index on author_id
++ belongs_to user 
++ belonsg_to comment 
+
+
+## `follows`
+
+column name | data type | details
+-- | -- | --
+id | bigint | not null, primary key
+user_id | bigint | not null, indexed, foreign key
+follower_id | bigint | not null, indexed, foreign key
+created_at | datetime | not null
+updated_at | datetime | not null
 
 
 
