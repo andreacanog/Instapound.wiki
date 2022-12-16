@@ -10,7 +10,6 @@
 | `followers`       | string    | not null                  |
 | `following`       | string    | not null                  |
 | `password_digest` | string    | not null                  |
-| `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
@@ -38,6 +37,9 @@ updated_at | datetime | not null
 + belongs_to user 
 + has_many likes
 + has_many comments
+
+
+
 
 
 
