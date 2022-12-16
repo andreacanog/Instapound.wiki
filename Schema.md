@@ -7,6 +7,9 @@
 | `email`           | string    | not null, indexed, unique |
 | `profile picture` |           |                           |
 | `bio`             | string    |                           |
+| `followers`       | string    | not null                  |
+| `following`       | string    | not null                  |
+| `password_digest` | string    | not null                  |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
@@ -17,4 +20,29 @@
 + index on session_token, unique: true
 + has_many followers
 + has_many likes
++ has_many pictures 
+
+## `pictures`
+
+column name | data type | details
+-- | -- | --
+id | bigint | not null, primary key
+picture |  | not null
+user_id | bigint | not null, indexed, foreign key
+title | text |  
+created_at | datetime | not null
+updated_at | datetime | not null
+
++ user_id references users
++ index on author_id
++ belongs_to user 
++ has_many likes
++ has_many comments
+
+
+
+
+
+
+
 
