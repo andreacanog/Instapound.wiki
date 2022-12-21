@@ -3,7 +3,7 @@
 ### * /
 Landing page
 
-### * /login
+### * ```/login```
    * SessionForm
 
 ### * /signup
