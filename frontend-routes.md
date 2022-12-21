@@ -1,7 +1,7 @@
 # Frontend Routes
  
 *  ```/```
-Landing page
+   * Landing page
 
 *  ```/login```
    * SessionForm
