@@ -24,7 +24,10 @@
         name: "San Francisco Bucket List", 
         email: "sfbucketlist@sf.io", 
         profile_picture: "TBD", 
-        bio: "Follow us to discover the best things to do in SF"
+        bio: "Follow us to discover the best things to do in SF",
+        posts_ids: [5,8],
+        followers_ids: [1,2,6,8,10],
+        following_ids: [2,9,10]
       }
     },
     posts: {
@@ -33,6 +36,7 @@
         user_id: 2,
         title: "Welcome the new Bootmcap students!",
         media_url: TBD,
+        
       },
       2: {
         id: 2,
