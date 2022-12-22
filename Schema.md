@@ -18,6 +18,7 @@
 + has_many followers
 + has_many likes
 + has_many post
++ has_many followees
 
 
 ## `post`
@@ -59,14 +60,15 @@ updated_at  | datetime  | not null
 column name | data type | details
 ----------- | --------- | ---------
 id          | bigint    | not null, primary key
-user_id     | bigint    | not null, indexed, foreign key
+followee_id | bigint    | not null, indexed, foreign key
 follower_id | bigint    | not null, indexed, foreign key
 created_at  | datetime  | not null
 updated_at  | datetime  | not null
 
-+ user_id references users 
++ followee_id references users 
 + follower_id references users
-+ user has many followers
++ [followee_id, follower_id] is unique
+
 
 
 
