@@ -17,8 +17,8 @@
 + index on session_token, unique: true
 + has_many followers
 + has_many likes
-+ has_many pictures
-+ follower_id belongs_to users
++ has_many post
+
 
 ## `post`
 
@@ -31,7 +31,6 @@ created_at | datetime | not null
 updated_at | datetime | not null
 
 + user_id references users
-+ index on author_id
 + belongs_to user 
 + has_many likes
 + has_many comments
@@ -43,15 +42,16 @@ updated_at | datetime | not null
 column name | data type | details
 ----------- | --------- | ---------
 id          | bigint    | not null, primary key
-post_id     |           | not null
+post_id     |           | not null, indexed, foreign key
 user_id     | bigint    | not null, indexed, foreign key
 created_at  | datetime  | not null
 updated_at  | datetime  | not null
 
 + user_id references users
-+ index on author_id
++ post_id references posts
 + belongs_to user 
-+ belonsg_to comment 
++ belonsg_to comment
++ belongs_to post 
 
 
 ## `follows`
@@ -81,7 +81,7 @@ updated_at  | datetime  | not null
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-+ belongs to post
++ belongs_to post
 + has_many likes
 + has_many comments
 + user_id references users
