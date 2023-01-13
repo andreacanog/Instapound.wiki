@@ -4,8 +4,7 @@
 |-------------------|-----------|---------------------------|
 | `id`              | bigint    | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique |
-| `profile picture` |           |                           |
+| `email`           | string    | not null                  |
 | `bio`             | string    |                           |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
@@ -13,12 +12,12 @@
 | `updated_at`      | datetime  | not null                  |
 
 + index on username, unique: true
-+ index on email, unique: true
 + index on session_token, unique: true
 + has_many followers
++ has_many posts
 + has_many likes
-+ has_many post
-+ has_many followees
++ has_many followers
++ has_many follows
 
 
 ## `post`
@@ -35,7 +34,7 @@ column name | data type | details
 + belongs_to user 
 + has_many likes
 + has_many comments
-
++ has_one_attached photo
 
 
 ## `likes`
@@ -51,7 +50,6 @@ column name | data type | details
 + user_id references users
 + post_id references posts
 + belongs_to user 
-+ belonsg_to comment
 + belongs_to post 
 
 
@@ -68,7 +66,8 @@ column name | data type | details
 + followee_id references users 
 + follower_id references users
 + [followee_id, follower_id] is unique
-
++ belongs_to user
++ belongs_to followee
 
 
 
@@ -79,16 +78,13 @@ column name | data type | details
 | `id`              | bigint    | not null, primary key          |
 | `user_id`         | string    | not null, indexed, foreign key |
 | `post_id`         | string    | not null, indexed, foreing key |
-| `parent_id`       | string    |              |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 + belongs_to post
-+ has_many likes
-+ has_many comments
++ belongs_to user
 + user_id references users
 + post_id references posts
-+ parent_id belongs to comment 
 
 
 
