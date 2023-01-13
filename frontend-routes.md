@@ -1,22 +1,21 @@
 # Frontend Routes
+
+* ```/```
+   *```LandingPage```
  
-*  ```/```
-   * ```Landing page```
+*  ```/signup```
+   * ```SignupFormPage```
 
 *  ```/login```
-   * ```SessionForm```
+   * ```LandingPage```
 
-*  ```/signup```
-   * ```SessionForm```
-
-*  ```/feed```
+*  ```/feed/posts```
    * ```PostIndex```
      * ```PostIndexItem```
 
 *  ```/users/:userId```
-   * ```ProfileComponent```
-   * ```PostIndex```
-     * ```PostIndexItem```
+   * ```UserShow/```
+     * ```UserShowPostItem```
 
 *  ```/post/new```
    * ```PostForm```
@@ -24,6 +23,6 @@
 *  ```/post/:postId```
    * ```PostShow```
 
-*  ```/post/:postId/edit```
-  * ```PostForm```
-  * ```Footer```
+*  ```/*```
+  * ```error```
+
